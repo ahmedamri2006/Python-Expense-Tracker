@@ -1,16 +1,15 @@
-
 expenses = []
 
 def add_expense():
-    description = input("Description : ")
+    description = input("Description: ")
 
     try:
-        amount = float(input("Montant : "))
+        amount = float(input("Amount: "))
         if amount <= 0:
-            print("Le montant doit etre superieur a zero.")
+            print("Amount must be greater than zero.")
             return
     except ValueError:
-        print("Veuillez entrer un montant valide.")
+        print("Please enter a valid amount.")
         return
 
     expenses.append({
@@ -18,15 +17,15 @@ def add_expense():
         "amount": amount
     })
 
-    print("Depense ajoutee !")
+    print("Expense added!")
 
 
 def show_expenses():
     if not expenses:
-        print("Aucune depense enregistree.")
+        print("No expenses recorded.")
         return
 
-    print("\n===== LISTE DES DEPENSES =====")
+    print("\n===== EXPENSE LIST =====")
 
     for number, expense in enumerate(expenses, start=1):
         print(f"{number}. {expense['description']} - "
@@ -35,18 +34,18 @@ def show_expenses():
 
 def show_total():
     total = sum(item["amount"] for item in expenses)
-    print(f"Total : {total:.2f}")
+    print(f"Total: {total:.2f}")
 
 
 def main():
     while True:
-        print("\n===== SUIVI DES DEPENSES =====")
-        print("1. Ajouter une depense")
-        print("2. Afficher les depenses")
-        print("3. Afficher le total")
-        print("4. Quitter")
+        print("\n===== EXPENSE TRACKER =====")
+        print("1. Add an expense")
+        print("2. Show expenses")
+        print("3. Show total")
+        print("4. Exit")
 
-        choice = input("Votre choix : ").strip()
+        choice = input("Your choice: ").strip()
 
         if choice == "1":
             add_expense()
@@ -58,11 +57,11 @@ def main():
             show_total()
 
         elif choice == "4":
-            print("Au revoir !")
+            print("Goodbye!")
             break
 
         else:
-            print("Choix invalide. Veuillez choisir entre 1 et 4.")
+            print("Invalid choice. Please choose between 1 and 4.")
 
 
 if __name__ == "__main__":
