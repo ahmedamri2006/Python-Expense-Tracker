@@ -37,13 +37,44 @@ def show_total():
     print(f"Total: {total:.2f}")
 
 
+def delete_expense():
+    if not expenses:
+        print("No expenses to delete.")
+        return
+
+    show_expenses()
+
+    try:
+        number = int(input("Enter the expense number to delete: "))
+        if number < 1 or number > len(expenses):
+            print("Invalid expense number.")
+            return
+    except ValueError:
+        print("Please enter a valid number.")
+        return
+
+    removed = expenses.pop(number - 1)
+    print(f"Deleted expense: {removed['description']}")
+
+
+def show_average():
+    if not expenses:
+        print("No expenses recorded.")
+        return
+
+    average = sum(item["amount"] for item in expenses) / len(expenses)
+    print(f"Average expense: {average:.2f}")
+
+
 def main():
     while True:
         print("\n===== SMART PERSONAL EXPENSE TRACKER =====")
         print("1. Add an expense")
-        print("2. Show expenses")
+        print("2. View expenses")
         print("3. Show total")
         print("4. Exit")
+        print("5. Delete an expense")
+        print("6. Show average")
 
         choice = input("Your choice: ").strip()
 
@@ -60,8 +91,14 @@ def main():
             print("Goodbye!")
             break
 
+        elif choice == "5":
+            delete_expense()
+
+        elif choice == "6":
+            show_average()
+
         else:
-            print("Invalid choice. Please choose between 1 and 4.")
+            print("Invalid choice. Please choose between 1 and 6.")
 
 
 if __name__ == "__main__":
